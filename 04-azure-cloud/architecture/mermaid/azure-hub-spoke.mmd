@@ -1,0 +1,7 @@
+flowchart TB
+  ONPREM[On-premises network] <-->|VPN / ExpressRoute| HUB[Hub VNet]
+  HUB --> FW[Azure Firewall / Shared DNS]
+  HUB <-->|Peering| APP[Application Spoke VNet]
+  HUB <-->|Peering| DATA[Data / Shared Services Spoke]
+  APP --> AKS[AKS / App workloads]
+  DATA --> PaaS[Private PaaS endpoints]

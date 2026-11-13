@@ -1,0 +1,12 @@
+flowchart TB
+  U[Users] --> EDGE[Front Door / Application Gateway + WAF]
+  EDGE --> AKS[AKS or App Service]
+  subgraph VNET["Azure VNet"]
+    AKS
+    DB[(Private managed database)]
+    PE[Private Endpoint]
+    AKS --> PE --> DB
+  end
+  AKS --> KV[Key Vault via Managed Identity]
+  AKS --> MON[Azure Monitor / Application Insights]
+  ACR[Azure Container Registry] --> AKS
