@@ -1,0 +1,11 @@
+```mermaid
+flowchart LR
+  C[Commit] --> CI[Build and test]
+  CI --> IMG[Build and scan image]
+  IMG --> REG[Container registry]
+  REG --> CD[Deploy to Kubernetes]
+  CD --> CAN[Canary / rolling rollout]
+  CAN --> OBS[Metrics, logs and traces]
+  OBS -->|healthy| DONE[Promote]
+  OBS -->|unhealthy| RB[Rollback]
+```

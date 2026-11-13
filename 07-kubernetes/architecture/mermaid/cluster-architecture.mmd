@@ -1,0 +1,17 @@
+```mermaid
+flowchart TB
+  U[Users / API clients] --> E[Ingress or Gateway]
+  subgraph CP[Control Plane]
+    API[API Server] --> ETCD[(etcd)]
+    SCH[Scheduler] --> API
+    CTRL[Controllers] --> API
+  end
+  subgraph W[Worker Nodes]
+    K[Kubelet + Runtime] --> P1[Spring Boot Pod]
+    K --> P2[Spring Boot Pod]
+    S[Service] --> P1
+    S --> P2
+  end
+  E --> S
+  API -. desired state .-> K
+```
