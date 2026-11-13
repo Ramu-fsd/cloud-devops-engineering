@@ -1,0 +1,10 @@
+```mermaid
+flowchart LR
+  U[Browser / API Client] --> DNS[Enterprise DNS]
+  DNS --> WAF[WAF / Load Balancer]
+  WAF --> R[OpenShift Router]
+  R --> RT[Route]
+  RT --> SVC[Service]
+  SVC --> POD[Spring Boot Pods]
+  POD --> DB[(Managed Database)]
+```

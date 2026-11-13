@@ -1,0 +1,12 @@
+```mermaid
+flowchart LR
+  SRC[Bitbucket] --> J[Jenkins]
+  J --> TEST[Maven Tests]
+  TEST --> SCAN[SAST + Image Scan]
+  SCAN --> BUILD[Build Image]
+  BUILD --> REG[Registry]
+  REG --> DEV[Deploy Dev Project]
+  DEV --> SMOKE[Smoke / Health Checks]
+  SMOKE --> APPROVE[Approval]
+  APPROVE --> PROD[Deploy Production Project]
+```
