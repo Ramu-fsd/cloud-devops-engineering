@@ -1,0 +1,7 @@
+flowchart TB
+  DEV[Developer] --> API[Spring Boot container]
+  API --> PG[(PostgreSQL container)]
+  API --> REDIS[(Optional Redis)]
+  API --> KAFKA[(Optional Kafka)]
+  API -. logs .-> LOG[Docker logs]
+  VOL[(Named volume)] --- PG

@@ -1,0 +1,6 @@
+flowchart LR
+  SRC[Java source + pom.xml] --> BUILD[Maven build stage]
+  BUILD --> JAR[Executable Spring Boot JAR]
+  JAR --> RUNTIME[Minimal Java 21 runtime image]
+  RUNTIME --> REG[Container registry]
+  REG --> K8S[Kubernetes / OpenShift / ECS / AKS]
