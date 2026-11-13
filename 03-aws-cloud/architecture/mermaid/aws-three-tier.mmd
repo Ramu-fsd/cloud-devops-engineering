@@ -1,0 +1,23 @@
+flowchart TB
+  U[Users] --> R53[Route 53]
+  R53 --> WAF[AWS WAF]
+  WAF --> ALB[Application Load Balancer]
+  subgraph VPC["VPC across multiple Availability Zones"]
+    subgraph Public["Public subnets"]
+      ALB
+      NAT[NAT Gateway]
+    end
+    subgraph PrivateApp["Private application subnets"]
+      APP1[Spring Boot EC2 / container]
+      APP2[Spring Boot EC2 / container]
+    end
+    subgraph Data["Private data subnets"]
+      DB[(RDS / Aurora)]
+    end
+    APP1 --> DB
+    APP2 --> DB
+    APP1 --> S3EP[S3 VPC Endpoint]
+    APP2 --> S3EP
+  end
+  APP1 --> CW[CloudWatch]
+  APP2 --> CW

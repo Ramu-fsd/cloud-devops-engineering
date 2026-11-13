@@ -1,0 +1,7 @@
+flowchart LR
+  U[Browser] --> DNS[Route 53]
+  DNS --> CF[CloudFront + TLS + WAF]
+  CF -->|Origin Access Control| S3[(Private S3 bucket)]
+  U -->|/api requests| CF
+  CF --> APIGW[API Gateway / API origin]
+  APIGW --> SVC[Backend services]
