@@ -1,0 +1,10 @@
+flowchart LR
+    P[Plan] --> C[Code]
+    C --> B[Build]
+    B --> T[Test]
+    T --> S[Security Scan]
+    S --> R[Package and Publish]
+    R --> D[Deploy]
+    D --> O[Operate]
+    O --> M[Monitor]
+    M --> P
