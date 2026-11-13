@@ -1,0 +1,21 @@
+<mxfile host="app.diagrams.net" modified="2026-11-07T00:00:00.000Z" agent="ChatGPT" version="24.7.17">
+  <diagram name="Observability Platform" id="observability-platform">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827">
+      <root><mxCell id="0"/><mxCell id="1" parent="0"/>
+
+        <mxCell id="2" value="Spring Boot Services" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="160" width="160" height="55" as="geometry"/></mxCell>
+        <mxCell id="3" value="OpenTelemetry Collector" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="280" y="160" width="180" height="55" as="geometry"/></mxCell>
+        <mxCell id="4" value="Prometheus / Metrics" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="550" y="70" width="160" height="55" as="geometry"/></mxCell>
+        <mxCell id="5" value="Trace Backend" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="550" y="160" width="160" height="55" as="geometry"/></mxCell>
+        <mxCell id="6" value="Splunk / Logs" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="550" y="250" width="160" height="55" as="geometry"/></mxCell>
+        <mxCell id="7" value="Grafana / Alerting" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="810" y="160" width="160" height="55" as="geometry"/></mxCell>
+        <mxCell id="8" style="endArrow=block;html=1;" edge="1" parent="1" source="2" target="3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="9" style="endArrow=block;html=1;" edge="1" parent="1" source="3" target="5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="10" style="endArrow=block;html=1;" edge="1" parent="1" source="4" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="11" style="endArrow=block;html=1;" edge="1" parent="1" source="5" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="12" style="endArrow=block;html=1;" edge="1" parent="1" source="6" target="7"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

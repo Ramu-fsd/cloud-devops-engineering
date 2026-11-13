@@ -1,0 +1,10 @@
+```mermaid
+flowchart TD
+  ALERT[Alert / SLO Burn] --> IMP[Assess User Impact]
+  IMP --> OBS[Metrics + Logs + Traces]
+  OBS --> ROOT[Identify Likely Cause]
+  ROOT --> MIT[Mitigate / Roll Back]
+  MIT --> VERIFY[Verify Recovery]
+  VERIFY --> RCA[Blameless RCA]
+  RCA --> ACTION[Preventive Actions]
+```

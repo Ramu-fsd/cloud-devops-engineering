@@ -1,0 +1,14 @@
+# Example for clusters with Prometheus Operator and ServiceMonitor CRD installed.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: payments-api
+  namespace: payments
+spec:
+  selector:
+    matchLabels:
+      app: payments-api
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: 30s

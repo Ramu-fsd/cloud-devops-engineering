@@ -1,0 +1,12 @@
+```mermaid
+flowchart LR
+  APP[Spring Boot Services] --> OTEL[OpenTelemetry SDK]
+  OTEL --> COL[OTel Collector]
+  APP --> MET[Prometheus Scrape]
+  COL --> TRACE[Trace Backend]
+  APP --> LOG[Structured Logs]
+  LOG --> SPLUNK[Splunk]
+  MET --> GRAF[Grafana Dashboards + Alerts]
+  TRACE --> GRAF
+  SPLUNK --> GRAF
+```
