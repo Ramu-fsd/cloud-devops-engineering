@@ -1,0 +1,10 @@
+replicaCount: 4
+image:
+  tag: "REPLACE_WITH_IMMUTABLE_RELEASE_TAG"
+resources:
+  requests:
+    cpu: 500m
+    memory: 768Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi

@@ -1,0 +1,10 @@
+```mermaid
+flowchart LR
+  DEV[Developer] --> PR[Pull Request]
+  PR --> REVIEW[Review + Merge]
+  REVIEW --> GIT[Git Desired State]
+  GIT --> ARGO[Argo CD]
+  ARGO --> K8S[Kubernetes / OpenShift]
+  K8S --> STATUS[Health + Sync Status]
+  STATUS --> ARGO
+```

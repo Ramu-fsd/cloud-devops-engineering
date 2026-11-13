@@ -1,0 +1,9 @@
+```mermaid
+flowchart LR
+  SRC[Chart Source] --> LINT[Lint + Render]
+  LINT --> TEST[Manifest / Policy Tests]
+  TEST --> PKG[Package Chart]
+  PKG --> REG[OCI Chart Registry]
+  REG --> REL[Release / Values Update]
+  REL --> CL[Cluster Workload]
+```
