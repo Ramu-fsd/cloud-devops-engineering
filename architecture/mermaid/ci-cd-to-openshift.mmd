@@ -1,0 +1,13 @@
+flowchart LR
+    DEV[Developer Commit] --> GIT[Git Repository]
+    GIT --> J[Jenkins Pipeline]
+    J --> BUILD[Maven Build and Tests]
+    BUILD --> SCAN[SAST / SCA / Image Scan]
+    SCAN --> IMAGE[Build and Tag Container Image]
+    IMAGE --> REG[Approved Registry]
+    REG --> GITOPS[GitOps Config Repository]
+    GITOPS --> CD[Argo CD / Deployment Controller]
+    CD --> OCP[OpenShift / ROSA]
+    OCP --> SMOKE[Smoke and Readiness Validation]
+    SMOKE -->|Pass| DONE[Release Verified]
+    SMOKE -->|Fail| ROLLBACK[Rollback / Roll Forward Decision]

@@ -1,0 +1,24 @@
+flowchart TB
+    U[Users / Partners] --> DNS[DNS]
+    DNS --> EDGE[CDN / WAF / Edge Load Balancer]
+    EDGE --> GW[API Gateway]
+    GW --> IDP[Identity Provider]
+    GW --> ING[Cluster Ingress / OpenShift Route]
+    subgraph CLOUD[Cloud Account / Subscription]
+      subgraph PLATFORM[Managed Kubernetes / OpenShift Platform]
+        ING --> SVC[Java 21 Spring Boot Services]
+        SVC --> CACHE[(Cache)]
+        SVC --> DB[(Managed Database)]
+        SVC --> KAFKA[(Event Streaming)]
+        SVC --> SEC[Secrets / Workload Identity]
+      end
+      OBJ[(Object Storage)] --> EDGE
+      OBS[Metrics / Logs / Traces] --- SVC
+    end
+    DEV[Developer] --> SCM[Git Repository]
+    SCM --> CI[Jenkins CI Pipeline]
+    CI --> SCAN[Quality / Security Gates]
+    SCAN --> REG[Artifact / Container Registry]
+    REG --> CD[GitOps / Deployment Pipeline]
+    CD --> PLATFORM
+    OBS --> OPS[Alerts / SRE Operations]
