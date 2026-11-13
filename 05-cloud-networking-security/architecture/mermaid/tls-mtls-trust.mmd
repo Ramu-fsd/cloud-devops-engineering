@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant A as Service A
+  participant B as Service B
+  A->>B: ClientHello (SNI, supported TLS)
+  B-->>A: Server certificate + CertificateRequest
+  A->>A: Validate server chain, SAN and expiry
+  A->>B: Client certificate + proof of private key
+  B->>B: Validate client chain and identity policy
+  A->>B: Encrypted application request
+  B-->>A: Encrypted response

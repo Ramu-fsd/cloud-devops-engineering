@@ -1,0 +1,14 @@
+flowchart LR
+  B[Browser] --> DNS[DNS]
+  DNS --> WAF[WAF / Edge]
+  WAF --> GW[API Gateway / Load Balancer]
+  subgraph Private["Private application zone"]
+    IN[Ingress / Reverse Proxy]
+    SVC[Spring Boot Service]
+    IN --> SVC
+  end
+  GW --> IN
+  SVC --> DB[(Private Database)]
+  SVC --> K[Kafka]
+  SVC --> VAULT[Vault / Secret Store]
+  SVC -. telemetry .-> OBS[Logs / Metrics / Traces]
