@@ -1,0 +1,11 @@
+```mermaid
+flowchart TD
+  DET[Alert / Customer Report] --> CMD[Incident Commander]
+  CMD --> TRIAGE[Assess Scope + Severity]
+  TRIAGE --> TECH[Technical Investigation]
+  TECH --> MIT[Mitigation]
+  MIT --> VERIFY[Validate Customer Recovery]
+  VERIFY --> COMMS[Stakeholder Update]
+  COMMS --> RCA[Blameless Review]
+  RCA --> ACTION[Tracked Improvements]
+```
