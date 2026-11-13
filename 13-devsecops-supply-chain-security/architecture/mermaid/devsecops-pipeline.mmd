@@ -1,0 +1,12 @@
+```mermaid
+flowchart LR
+  SRC[Source Commit] --> SAST[SAST + Secret Scan]
+  SAST --> SCA[Dependency / License Scan]
+  SCA --> TEST[Tests + Build]
+  TEST --> SBOM[SBOM + Provenance]
+  SBOM --> IMG[Build + Scan Image]
+  IMG --> SIGN[Sign Artifact]
+  SIGN --> REG[Trusted Registry]
+  REG --> VERIFY[Verify at Deployment]
+  VERIFY --> RUN[Hardened Runtime]
+```

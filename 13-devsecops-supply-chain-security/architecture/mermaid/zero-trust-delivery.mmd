@@ -1,0 +1,11 @@
+```mermaid
+flowchart TB
+  DEV[Developer Identity] --> SCM[Protected Source Repo]
+  SCM --> CI[Isolated CI Runner]
+  CI --> ID[Short-lived Build Identity]
+  ID --> VAULT[Secrets / Signing Service]
+  CI --> ART[Signed Artifact + SBOM]
+  ART --> POLICY[Admission / Signature Policy]
+  POLICY --> CL[Cluster Runtime]
+  CL --> OBS[Audit + Runtime Telemetry]
+```
