@@ -1,0 +1,12 @@
+```mermaid
+flowchart TB
+  ID[Enterprise Identity] --> GOV[Cloud Governance]
+  GOV --> AWS[AWS Organization / Accounts]
+  GOV --> AZ[Azure Management Groups / Subscriptions]
+  AWS --> NET[Shared Network + DNS]
+  AZ --> NET
+  NET --> SEC[Security + Audit + Policy]
+  SEC --> PLAT[Platform Services]
+  PLAT --> APP[Application Workloads]
+  APP --> OBS[Central Observability + FinOps]
+```

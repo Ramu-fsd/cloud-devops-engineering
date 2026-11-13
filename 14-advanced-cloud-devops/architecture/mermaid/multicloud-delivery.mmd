@@ -1,0 +1,12 @@
+```mermaid
+flowchart LR
+  SCM[Bitbucket / Git] --> CI[Jenkins CI]
+  CI --> TEST[Tests + Security Gates]
+  TEST --> ART[Immutable Artifact]
+  ART --> REG[Trusted Registry]
+  REG --> CD[Deployment Workflow]
+  CD --> AWS[AWS Workload]
+  CD --> AZ[Azure Workload]
+  AWS --> TEL[Central Telemetry]
+  AZ --> TEL
+```
