@@ -1,0 +1,12 @@
+```mermaid
+flowchart LR
+  DEV[Developer Change] --> PR[Pull Request]
+  PR --> FMT[Format + Validate]
+  FMT --> SEC[Security / Policy Checks]
+  SEC --> PLAN[Terraform Plan]
+  PLAN --> REVIEW[Peer Review / Approval]
+  REVIEW --> APPLY[Controlled Apply]
+  APPLY --> CLOUD[AWS / Azure Resources]
+  CLOUD --> DRIFT[Drift Detection]
+  DRIFT --> PR
+```

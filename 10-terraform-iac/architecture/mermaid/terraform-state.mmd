@@ -1,0 +1,9 @@
+```mermaid
+flowchart TB
+  RUN[Terraform Runner] --> LOCK[State Lock]
+  LOCK --> BACKEND[Encrypted Remote Backend]
+  RUN --> PROVIDER[AWS / Azure Provider]
+  PROVIDER --> INFRA[Cloud Resources]
+  INFRA --> STATE[State Refresh / Plan]
+  STATE --> BACKEND
+```
