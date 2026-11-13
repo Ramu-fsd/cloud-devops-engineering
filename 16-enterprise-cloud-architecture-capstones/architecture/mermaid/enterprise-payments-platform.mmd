@@ -1,0 +1,16 @@
+```mermaid
+flowchart TB
+  CH[Web / Mobile Channels] --> EDGE[DNS + WAF + API Gateway]
+  EDGE --> AUTH[Identity / Authorization]
+  EDGE --> API[Spring Boot Payment API]
+  API --> DB[(Transactional Database)]
+  API --> OUT[Outbox / Event Publisher]
+  OUT --> K[Kafka]
+  K --> LEDGER[Ledger / Posting Service]
+  K --> NOTIFY[Notification Service]
+  API --> CACHE[(Redis Cache)]
+  API --> SEC[Vault / PKI]
+  API --> OBS[Metrics / Logs / Traces]
+  K --> OBS
+  LEDGER --> OBS
+```

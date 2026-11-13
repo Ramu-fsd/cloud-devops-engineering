@@ -1,0 +1,13 @@
+```mermaid
+flowchart LR
+  CODE[Application + IaC Repositories] --> SCM[Bitbucket]
+  SCM --> CI[Jenkins CI]
+  CI --> CHECK[Tests + Security + SBOM]
+  CHECK --> ART[Immutable Artifacts]
+  ART --> REG[Container / Artifact Registry]
+  SCM --> GITOPS[Environment Config Repository]
+  GITOPS --> ARGO[Argo CD]
+  REG --> ARGO
+  ARGO --> OCP[OpenShift / ROSA]
+  OCP --> OBS[Observability + SRE]
+```
