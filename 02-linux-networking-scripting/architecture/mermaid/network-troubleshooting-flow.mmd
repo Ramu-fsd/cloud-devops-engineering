@@ -1,0 +1,10 @@
+flowchart TD
+    S[Request fails] --> D{DNS resolves?}
+    D -- No --> DNS[Check records, resolver, TTL]
+    D -- Yes --> T{TCP connection succeeds?}
+    T -- No --> NET[Check routes, firewall, security rules, listener]
+    T -- Yes --> TLS{TLS handshake succeeds?}
+    TLS -- No --> CERT[Check certificate, trust chain, hostname, SNI, mTLS]
+    TLS -- Yes --> HTTP{HTTP response healthy?}
+    HTTP -- No --> APP[Inspect proxy, gateway, application and dependency logs]
+    HTTP -- Yes --> OK[Check latency, saturation and intermittent behavior]

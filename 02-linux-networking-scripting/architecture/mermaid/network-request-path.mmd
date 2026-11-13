@@ -1,0 +1,7 @@
+flowchart LR
+    C[Client / Browser] --> DNS[DNS Resolver]
+    DNS --> EDGE[WAF / Load Balancer]
+    EDGE --> RP[Ingress / Reverse Proxy]
+    RP --> APP[Spring Boot Service]
+    APP --> DEP[Database / Kafka / Downstream API]
+    APP --> TEL[Logs / Metrics / Traces]

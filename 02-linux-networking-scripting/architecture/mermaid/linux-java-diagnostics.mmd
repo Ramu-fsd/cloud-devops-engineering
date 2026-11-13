@@ -1,0 +1,8 @@
+flowchart TD
+    A[Java service symptom] --> B[Confirm impact and timestamp]
+    B --> C[Find JVM PID and owner]
+    C --> D[Inspect CPU, RSS, threads and uptime]
+    D --> E[Inspect heap, GC and JVM flags]
+    E --> F[Correlate thread dump with traces and dependencies]
+    F --> G[Check container limits and host pressure]
+    G --> H[Mitigate, verify recovery and document]
