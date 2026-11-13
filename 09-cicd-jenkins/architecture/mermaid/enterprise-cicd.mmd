@@ -1,0 +1,14 @@
+```mermaid
+flowchart LR
+  DEV[Developer] --> SCM[Bitbucket]
+  SCM --> J[Jenkins Controller]
+  J --> A[Build Agent]
+  A --> TEST[Maven Tests + Quality]
+  TEST --> SEC[Security Scans]
+  SEC --> IMG[Container Image]
+  IMG --> REG[Registry]
+  REG --> OCP[OpenShift Dev]
+  OCP --> SMOKE[Smoke Tests]
+  SMOKE --> GATE[Approval]
+  GATE --> PROD[OpenShift Production]
+```

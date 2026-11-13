@@ -1,0 +1,11 @@
+```mermaid
+flowchart LR
+  SRC[Application Source] --> CI[CI: Build, Test, Scan]
+  CI --> REG[Artifact Registry]
+  CI --> PR[Config Change Pull Request]
+  PR --> GIT[Environment Git Repository]
+  GIT --> CD[GitOps Reconciler]
+  REG --> CD
+  CD --> CL[Cluster]
+  CL --> STAT[Deployment Status / Drift]
+```
