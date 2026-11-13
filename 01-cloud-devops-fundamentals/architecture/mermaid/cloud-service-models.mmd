@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph Provider["Cloud provider manages"]
+      HW[Facilities, hardware and foundational network]
+    end
+    subgraph IaaS["IaaS – customer manages more"]
+      I1[OS, runtime, application and data]
+    end
+    subgraph PaaS["PaaS – provider manages platform"]
+      P1[Application configuration and data]
+    end
+    subgraph SaaS["SaaS – customer configures usage"]
+      S1[Users, access, data governance and configuration]
+    end
+    HW --> I1
+    HW --> P1
+    HW --> S1

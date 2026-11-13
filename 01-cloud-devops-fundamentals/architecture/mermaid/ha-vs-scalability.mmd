@@ -1,0 +1,10 @@
+flowchart TB
+    U[Clients] --> LB[Load Balancer]
+    LB --> A[App replica A]
+    LB --> B[App replica B]
+    A --> DB[(Shared data service)]
+    B --> DB
+    H[Health checks and replacement] -. maintain desired capacity .-> A
+    H -. maintain desired capacity .-> B
+    S[Autoscaling policy] -. adjusts replicas using metrics .-> A
+    S -. adjusts replicas using metrics .-> B
